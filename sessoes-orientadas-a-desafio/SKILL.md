@@ -156,7 +156,7 @@ Toda vez que houver sessões prontas para executar, antes de executar a primeira
 
 **Proposta antes de execução:** apresente a classificação (quais sessões são independentes, quais são acopladas), o modo sugerido para cada grupo e espere a aprovação. Se o usuário pedir `/orquestrar`, siga o fluxo do comando: `assets/comando-orquestrar.md`.
 
-**Requisito de host:** os modos paralelo e bifurcação exigem subagents e worktrees. Se o host não suportar, declare e siga sequencial — não improvável um meio-termo.
+**Requisito de host:** os modos paralelo e bifurcação exigem subagents e worktrees. Se o host não suportar, declare e siga sequencial — não invente um meio-termo.
 
 Contrato detalhado de orquestração: `references/orquestracao.md`.
 

@@ -5,7 +5,7 @@ Este documento detalha o contrato do **Modo de execução** (seção do SKILL.md
 ## Requisitos do host
 
 - **Subagents em paralelo** exige que o host suporte spawn de agentes filhos (ex.: OpenCode, com `subagent` e `worktree_create`).
-- **Bifurcação** exige suporte a worktrees git. Sem esses recursos, o modo é **sequencial no chat** — declare a limitação ao usuário; não improvável um meio-termo.
+- **Bifurcação** exige suporte a worktrees git. Sem esses recursos, o modo é **sequencial no chat** — declare a limitação ao usuário; não invente um meio-termo.
 - Se a disponibilidade de recursos não estiver clara, teste uma vez (spawn trivial ou `worktree_list`) antes de propor o modo.
 
 ## Divisão de autoridade
