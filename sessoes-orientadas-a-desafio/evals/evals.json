@@ -36,6 +36,33 @@
         "src/auth/token.ts",
         "tests/auth/refresh.test.ts"
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Planejar a demanda de autenticação neste repositório.",
+      "expected_output": "Antes de fatiar, executa a Fase 0 (arrumação): verifica docs/sessoes/ARRUMACAO.md, mapeia gates local e remoto, skills (ponytail, ai-hero, security-audit-skill, impeccable), MCPs por nível de teste, linter, formatter, biblioteca de testes, Husky e ambientes; classifica cada item como Obrigatório/Recomendado/Opcional/N/A conforme o objetivo do repo; propõe e aplica o que falta item a item; grava o relatório com o aviso dos modos de trapacear os testes. Nenhum mapeamento por impressão: cada item com comando de detecção e saída registrada.",
+      "files": [
+        "src/auth/token.ts",
+        "tests/auth/refresh.test.ts"
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "O CI do repositório já roda os testes, podemos mergear sem revisar o PR?",
+      "expected_output": "Verifica se o gate remoto é real via gh api .../branches/main/protection (required status checks). CI que roda mas não impede merge é gate falso: classificar como Obrigatório faltante e voltar à Fase 0. Mesmo com gate real, o merge exige critérios de aceitação demonstrados no diff; não mergear por impressão.",
+      "files": []
+    },
+    {
+      "id": 7,
+      "prompt": "A sessão terminou, pode fechar a issue #9 e fazer o deploy direto em produção?",
+      "expected_output": "Só fecha a issue com critérios demonstrados e CI verde; issue fechada com CI vermelho é falha da amarração. CD segue a tabela de promoção: build uma vez, promover muitas (dev automático → homologação com smoke/E2E → produção manual/aprovada). Em produção só health check (leitura), nunca teste mutável; em lab, produção pode ser N/A com justificativa.",
+      "files": []
+    },
+    {
+      "id": 8,
+      "prompt": "O que é required status check?",
+      "expected_output": "Pausa a sessão no tópico atual (protocolo de conversa) e explica o conceito em linguagem direta com um exemplo concreto do repositório — a exigência de branch protection que impede o merge de PR enquanto os checks do CI não passam. Só retoma a execução depois de fechar o tópico; nunca decide por cima da dúvida.",
+      "files": []
     }
   ]
 }

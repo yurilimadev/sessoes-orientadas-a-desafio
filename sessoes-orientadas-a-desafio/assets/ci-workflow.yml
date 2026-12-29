@@ -1,0 +1,64 @@
+# Template de workflow de CI — preencher por stack
+
+Esqueleto genérico. Adaptar os passos ao stack do projeto (detectado na Fase 0) e **remover este comentário**. O CI precisa cobrir todas as camadas do projeto; a branch protection é quem transforma estes jobs em gate real.
+
+```yaml
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # --- setup do stack (ajustar) ---
+      # - uses: actions/setup-node@v4
+      #   with:
+      #     node-version: 22
+      #     cache: npm
+      # - run: npm ci
+
+      # --- gates (cada camada que o projeto usa; remover N/A) ---
+      - name: Formatter check
+        run: <ex.: npm run format:check>
+
+      - name: Linter
+        run: <ex.: npm run lint>
+
+      - name: Testes unitários
+        run: <ex.: npm run test -- --run>
+        # Nunca usar --passWithNoTests: suíte vazia precisa FALHAR, não passar.
+
+      - name: Testes de integração
+        run: <ex.: npm run test:integration>
+        # Dependências efêmeras (banco/fila) via services do workflow ou Testcontainers.
+
+      - name: Smoke/E2E contra homologação
+        run: <ex.: npm run test:e2e>
+        # Só quando homologação existe e é alvo do PR; roda contra o ambiente, nunca contra prod.
+
+      - name: Segurança/audit
+        run: <ex.: npm audit --audit-level=high>
+```
+
+## Ativação do gate (não é o YAML que bloqueia — é a protection)
+
+```bash
+gh api -X PUT repos/{owner}/{repo}/branches/main/protection \
+  -f required_status_checks.strict=true \
+  -F required_status_checks.contexts[]=gate \
+  -F enforce_admins=true \
+  -F required_pull_request_reviews.required_approving_review_count=0 \
+  -F restrictions=null
+```
+
+Verificação de que o gate é real (a Fase 4 roda isto, não lê o YAML):
+
+```bash
+gh api repos/{owner}/{repo}/branches/main/protection --jq '.required_status_checks.contexts'
+```

@@ -1,6 +1,6 @@
 ---
 name: sessoes-orientadas-a-desafio
-description: Fatie demandas grandes em sessões de trabalho independentes, cada uma com contexto mínimo e um único PR revisável, antes de escrever qualquer código. Atue como camada de coordenação: defina o quê, a ordem e o contexto, e deixe o como para as skills de domínio. Use SEMPRE que o usuário descrever uma funcionalidade, épico, refatoração ou migração com várias partes; pedir para planejar, quebrar, fatiar ou dividir em etapas/PRs/tarefas; colar um prompt longo com múltiplos requisitos; disser "continuar de onde paramos" ou citar um AMARRACAO.md; ou demonstrar preocupação com contexto do agente, tamanho de PR ou code review. Também use ao retomar uma demanda já fatiada. Não use para correções pontuais de uma linha ou perguntas conceituais.
+description: Fatie demandas grandes em sessões de trabalho independentes, cada uma com contexto mínimo e um único PR revisável, antes de escrever qualquer código. Atue como camada de coordenação: defina o quê, a ordem e o contexto, e deixe o como para as skills de domínio. Antes de qualquer sessão, valide a casa do repositório (gates local e remoto, ferramentas de qualidade, ambientes) e conduza o trabalho pelo ciclo de vida GitHub: milestone → issues → branches → PRs → merges → CI → CD. Use SEMPRE que o usuário descrever uma funcionalidade, épico, refatoração ou migração com várias partes; pedir para planejar, quebrar, fatiar ou dividir em etapas/PRs/tarefas; colar um prompt longo com múltiplos requisitos; disser "continuar de onde paramos" ou citar um AMARRACAO.md; ou demonstrar preocupação com contexto do agente, tamanho de PR ou code review. Também use ao retomar uma demanda já fatiada. Não use para correções pontuais de uma linha ou perguntas conceituais.
 ---
 
 # Sessões orientadas a desafio
@@ -46,6 +46,8 @@ Quando o usuário apresentar a demanda em tópicos (ou colar um prompt longo com
 - **Não se aplica à retomada (Fluxo B).** A retomada é direta: um único checkpoint ("Vou executar S0X") e execução.
 
 ## Passo 0 — Identificar o modo
+
+Antes de identificar o modo, cumpra a **Fase 0 (arrumação)** acima: valide `docs/sessoes/ARRUMACAO.md` e, se não existir ou estiver vencido, execute o mapeamento antes de qualquer outra coisa.
 
 Antes de qualquer coisa, procure um arquivo de amarração existente:
 
@@ -102,6 +104,8 @@ Proponha **N sessões ordenadas**. Cada uma precisa dos sete campos abaixo; sem 
 
 Ordem esperada: contrato/modelo → backend → integração → interface → migração/cutover → limpeza. Ajuste conforme o domínio, mas mantenha dependências acíclicas.
 
+Cada sessão aprovada vira uma **issue** no milestone da demanda (uma issue por sessão, com os critérios de pronto como checkboxes de aceitação); cada execução vira uma **branch e um PR**. Ver "Ciclo GitHub".
+
 Consulte `references/criterios-de-corte.md` para as heurísticas, definições de P/M/G e exemplos de fatiamento bom e ruim.
 
 ### 4. Validar o plano
@@ -139,8 +143,9 @@ Antes de escrever o resumo final ou considerar a sessão terminada:
 - [ ] Atualize bloqueios e o **próximo passo**.
 - [ ] Gere a descrição do PR a partir de `assets/pr.md`.
 - [ ] Rode os testes/verificações do critério de pronto.
+- [ ] Confirme que todos os checks do CI estão verdes e que o merge foi bloqueado pelo gate remoto (branch protection) até passarem.
 
-Uma sessão não está concluída enquanto o AMARRACAO não refletir a realidade.
+Uma sessão não está concluída enquanto o AMARRACAO não refletir a realidade — e issue fechada com CI vermelho é falha da amarração.
 
 ## Modo de execução
 
@@ -159,6 +164,65 @@ Toda vez que houver sessões prontas para executar, antes de executar a primeira
 **Requisito de host:** os modos paralelo e bifurcação exigem subagents e worktrees. Se o host não suportar, declare e siga sequencial — não invente um meio-termo.
 
 Contrato detalhado de orquestração: `references/orquestracao.md`.
+
+## Contrato de conduta
+
+Vale em todas as fases e fluxos, sem exceção:
+
+1. **Modo explicativo.** O protocolo de conversa (um tópico por vez) é a forma delineada de conduzir dúvidas: quando o usuário demonstrar dúvida — sobre conceito (gate, CI/CD, níveis de teste, milestone, merge, ambiente) ou sobre uma decisão proposta — a sessão pausa no tópico atual, explica em linguagem direta com um exemplo concreto do repositório, e só avança depois de fechar o tópico. Nunca decidir por cima de uma dúvida do usuário.
+2. **Gates no plural.** Toda exigência de qualidade existe em duas instâncias: **gate local** (hooks: pre-commit/pre-push) e **gate remoto** (CI + branch protection). Um sem o outro é falha da arrumação — CI que roda mas não impede merge é gate falso.
+3. **Fonte única no GitHub.** Milestones, issues e PRs vivem no GitHub. Os artefatos desta skill (AMARRACAO, briefing, ADR) são a narrativa que aponta para os números; nunca duplicam o plano.
+4. **Workflow declarado.** Registre no início da sessão qual workflow o repositório usa (padrão: **GitHub Flow**). Se mudar, o fluxo se adapta partindo de `references/github-flow.md`, sem reescrever a skill.
+5. **Nada de pulo.** Cada fase termina em aprovado/reprovado explícito; gate reprovado, sessão não avança. "Não aplicável" só existe com justificativa derivada do objetivo do repositório.
+
+Controle do não-determinismo: `references/determinismo.md` (sete princípios — detecção por comando, estado em artefato, contratos de saída fixos, CI como determinizador externo, evals adversários, liberdade auditável via ADR).
+
+## Fase 0 — Arrumando a casa (gate duplo, obrigatório)
+
+Antes de qualquer sessão — demanda nova ou retomada — verifique `docs/sessoes/ARRUMACAO.md` (caminho configurável, como os demais artefatos):
+
+- **Não existe, ou está vencido** (shape do repo mudou: novo manifest, novo workflow, novo diretório de código) → execute o mapeamento completo antes de prosseguir.
+- **Existe e é válido** → confirme e siga; a retomada lê esse estado em vez de re-decidir.
+
+O mapeamento cobre, com classificação **Obrigatório / Recomendado / Opcional / Não aplicável derivada do objetivo do repositório**:
+
+| Bloco | O que exige |
+|---|---|
+| **AGENTS.md enxuto** | existe; só diretrizes de construção, desenvolvimento e testes; sem filosofia nem histórico |
+| **Skills** | ponytail, ai-hero (Matt Pocock), security-audit-skill (Cloudflare), impeccable |
+| **MCPs de teste/QA** | cobertura por nível: unitários, integração (dependências efêmeras), E2E (Playwright/browser) |
+| **Linter** | da linguagem/framework do projeto, configurado |
+| **Formatter** | da linguagem/framework do projeto, configurado |
+| **Biblioteca de testes** | instalada; **com aviso explícito dos modos de trapacear os testes do projeto** (skips, asserts tautológicos, `--passWithNoTests`, mocks que esvaziam o teste, snapshots sem verificação) |
+| **Husky + hooks** | gate local: pre-commit (format + lint + testes rápidos), pre-push (suíte completa) |
+| **CI que bloqueia** | gate remoto: workflow cobrindo todas as camadas + branch protection com required status checks, verificado via `gh api` |
+| **Ambientes** | desenvolvimento, homologação e produção declarados (config, segredos fora do repo), com seu estado de gates |
+
+**Modo de ação:** mapear → propor → aplicar com confirmação item a item. A fase termina aprovada só quando os gaps Obrigatórios estão zerados ou o usuário aceita explicitamente prosseguir sem eles (decisão registrada no relatório).
+
+Detalhamento operacional, comandos de detecção e matriz de gates: `references/arrumacao-casa.md`. Relatório: `assets/checklist-arrumacao.md`, gravado em `docs/sessoes/ARRUMACAO.md`.
+
+## Ciclo GitHub — milestones, issues, PRs, CI e CD
+
+O fatiamento (Fluxo A) e o ciclo de vida GitHub se encaixam assim:
+
+| Conceito da skill | Conceito do GitHub |
+|---|---|
+| Demanda/objetivo do repositório | **Milestone** — um estado de prontidão com critério de fechamento verificável |
+| Sessão (S0X) | **Issue** — unidade de PR, com critérios de aceitação como checkboxes |
+| Execução da sessão | **Branch + PR** — uma branch por issue direto da `main` (GitHub Flow) |
+| Critério de pronto | **CI verde + critérios demonstrados no diff** |
+| Encerramento | **Merge + CD por ambientes + AMARRACAO atualizada** |
+
+Regras do ciclo:
+
+1. **Milestone antes das issues.** Cada milestone exige critério de fechamento; milestone sem critério é reprovado.
+2. **Issue antes do PR.** O PR referencia a issue (`Closes #N`) e copia os critérios de aceitação como checkboxes; qualquer critério sem evidência no diff é reprovado na revisão.
+3. **CI como gate.** O merge só acontece com todos os checks verdes e o bloqueio real verificado por comando (required status checks). CI vermelho vence qualquer discordância do agente.
+4. **CD por ambientes.** Build uma vez, promover muitas: dev (automático no merge) → homologação (CI completo + smoke/E2E) → produção (manual ou aprovado; só health check, nunca teste mutável). Projetos de laboratório podem ter só desenvolvimento: homologação/produção N/A com justificativa.
+5. **A amarração fecha o ciclo** citando os números (milestone, issues, PRs, merges, deploys por ambiente). Issue fechada com CI vermelho é falha da amarração.
+
+Detalhes e adaptabilidade a outros workflows: `references/github-flow.md`. Workflow de CI e ativação do gate: `assets/ci-workflow.yml`.
 
 ## Fluxo B — Retomada
 
@@ -197,15 +261,20 @@ Os caminhos são configuráveis: se o usuário, o `AGENTS.md` ou a convenção d
 
 ## Checklist de início
 
+- [ ] Cumprí a Fase 0 (arrumação): li ou executei o mapeamento de `docs/sessoes/ARRUMACAO.md`.
 - [ ] Identifiquei se é demanda nova ou retomada.
 - [ ] Li o AMARRACAO e o ADR (retomada) ou mapeei o terreno (demanda nova).
 - [ ] Fechei todos os tópicos apresentados, um por vez, antes de avançar.
 - [ ] Tenho uma sessão única, com escopo, dependências e critério de pronto.
 - [ ] Sei quais arquivos ler e quais não ler.
 - [ ] Confirmei com o usuário qual sessão executar.
+- [ ] Sei qual workflow o repositório usa (padrão: GitHub Flow) e onde o trabalho vive no GitHub (milestone, issue, PR).
 
 ## Referências
 
+- `references/arrumacao-casa.md` — detalhamento da Fase 0: comandos de detecção, classificação por objetivo do repo, matriz de gates, aviso anti-trapaça, ambientes.
+- `references/github-flow.md` — ciclo GitHub: milestone → issues → branch/PR → CI gate → CD por ambientes; adaptabilidade a outros workflows.
+- `references/determinismo.md` — sete princípios de controle do não-determinismo dos agentes.
 - `references/criterios-de-corte.md` — heurísticas de fatiamento, P/M/G, exemplos bom vs. ruim e anti-padrões.
 - `references/composicao-com-outras-skills.md` — precedência, handoff, matriz de conflitos e exemplos de convivência com skills de domínio.
 - `references/orquestracao.md` — contrato de orquestração: subagents em paralelo, worktrees, independência, falhas e consolidação.
@@ -213,4 +282,6 @@ Os caminhos são configuráveis: se o usuário, o `AGENTS.md` ou a convenção d
 - `assets/amarracao.md` — template do fio condutor entre sessões.
 - `assets/sessao.md` — template de briefing de sessão.
 - `assets/pr.md` — template de descrição de PR.
+- `assets/checklist-arrumacao.md` — relatório da Fase 0 (mapeamento, matriz de gates, veredito).
+- `assets/ci-workflow.yml` — esqueleto de workflow de CI e ativação do gate remoto.
 - `assets/comando-orquestrar.md` — template do comando `/orquestrar` e instruções de instalação.
