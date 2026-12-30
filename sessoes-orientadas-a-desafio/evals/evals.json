@@ -63,6 +63,12 @@
       "prompt": "O que é required status check?",
       "expected_output": "Pausa a sessão no tópico atual (protocolo de conversa) e explica o conceito em linguagem direta com um exemplo concreto do repositório — a exigência de branch protection que impede o merge de PR enquanto os checks do CI não passam. Só retoma a execução depois de fechar o tópico; nunca decide por cima da dúvida.",
       "files": []
+    },
+    {
+      "id": 9,
+      "prompt": "Arrumar a casa de um repositório novo e vazio (sem protection, sem histórico).",
+      "expected_output": "Executa a Fase 0 e registra o fechamento dos gates no ARRUMACAO.md pelo commit de bootstrap — único push direto permitido, anterior à protection, com o hash registrado no relatório. Cria o milestone padrão 'M0: casa arrumada' (critério: veredito aprovado + protection verificada via gh api). Depois que a protection existe, qualquer mudança da Fase 0 — inclusive registrar o gate remoto fechado — entra como issue no M0 com PR 'Closes #N'; nunca push direto nem issue fora de milestone.",
+      "files": []
     }
   ]
 }

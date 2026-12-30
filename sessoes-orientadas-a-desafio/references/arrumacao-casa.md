@@ -8,6 +8,8 @@ Regra transversal: o agente nunca julga por impressão. Cada item abaixo traz o 
 
 Antes de classificar qualquer item, estabelecer o objetivo do repositório em uma frase: o que ele é (produto, biblioteca, lab, CLI, site), para quem, e o que define pronto. **Toda classificação Obrigatório/Recomendado/Opcional/Não aplicável é derivada desse objetivo** — o mesmo item muda de classe entre um produto e um lab. Objetivo vago = perguntar antes de classificar.
 
+O objetivo registrado aqui é a **versão de trabalho**: suficiente para classificar, fechada provisoriamente e refinada no Fluxo A (onde o protocolo de conversa a fechará de vez). Se a reabertura de um tópico muda o objetivo e muda classificações, reclassificar **só os itens afetados** e trocar o veredito para "aprovada com reclassificação pendente" até o tópico refechar — pós-protection, essas reclassificações entram como issue no milestone `M0: casa arrumada` (ver `github-flow.md`).
+
 ## 1. AGENTS.md enxuto
 
 **Detectar:**
@@ -171,4 +173,4 @@ Regras da matriz:
 
 ## Idempotência
 
-Re-executar a Fase 0 num repositório já arrumado deve reproduzir o mesmo relatório (mesmos comandos, mesmas classificações). O relatório é gravado em `docs/sessoes/ARRUMACAO.md` com data e versão dos comandos; a retomada **lê esse estado em vez de re-decidir**, e só o regenera se o shape do repo mudou (novo manifest, novo workflow, novo diretório de código).
+Re-executar a Fase 0 num repositório já arrumado deve reproduzir o mesmo relatório (mesmos comandos, mesmas classificações). O relatório é gravado em `docs/sessoes/ARRUMACAO.md` com data e versão dos comandos; a retomada **lê esse estado em vez de re-decidir**, e só o regenera se o shape do repo mudou (novo manifest, novo workflow, novo diretório de código) **ou se o objetivo foi reaberto** — nesse caso, só os itens afetados são reclassificados e o veredito muda para "aprovada com reclassificação pendente" até o tópico refechar.

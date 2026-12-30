@@ -79,4 +79,15 @@ Princípio: **build uma vez, promover muitas**. O artefato testado no CI é o me
 
 ## Traçabilidade (o que amarra o fluxo)
 
-Todo número gerado nas Fases 1–5 aparece na amarração (Fase 6): milestone → issues → PR → merge → deploy por ambiente. Se um elo da cadeia não existe (ex.: PR sem issue, merge sem PR), a trilha está quebrada e o fluxo reprovado. Exceção única: hotfix direto na `main` após incidente em produção — exige PR retrospectivo no mesmo dia e registro na amarração.
+Todo número gerado nas Fases 1–5 aparece na amarração (Fase 6): milestone → issues → PR → merge → deploy por ambiente. Se um elo da cadeia não existe (ex.: PR sem issue, merge sem PR), a trilha está quebrada e o fluxo reprovado. Exceções:
+
+1. **Hotfix** direto na `main` após incidente em produção — exige PR retrospectivo no mesmo dia e registro na amarração.
+2. **Commit de bootstrap** — num repositório que ainda não tem branch protection, não há para onde abrir PR: o commit inicial com a arrumação entra direto na `main`. É o **único push direto permitido**; precisa ser anterior à protection e registrado no `ARRUMACAO.md` com o hash do commit. Tudo o que vier **depois** da protection segue a regra geral, no milestone `M0`.
+
+## Milestone M0: casa arrumada
+
+Milestone padrão da própria Fase 0, criado junto com (ou antes de) os milestones da demanda:
+
+- **Critério de fechamento:** veredito do `ARRUMACAO.md` = aprovada **e** protection verificada via `gh api`.
+- **Pós-protection, toda mudança da Fase 0 é issue no M0** com PR `Closes #N` — registrar o gate remoto fechado no relatório, reclassificar itens, atualizar a matriz. Nunca push direto, nunca issue solta fora de milestone.
+- O M0 fecha com a primeira arrumação aprovada pós-protection. Reexecuções futuras que gerem mudanças voltam ao M0 (ou ao milestone vigente da demanda, se tocarem o trabalho dela) — nunca a issue solta.

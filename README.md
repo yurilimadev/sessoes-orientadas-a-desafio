@@ -147,7 +147,7 @@ A skill localiza o `AMARRACAO.md`, confirma a sessão pendente e carrega só o c
 - `references/criterios-de-corte.md` — heurísticas de fatiamento, tamanhos P/M/G, exemplos bom vs. ruim e anti-padrões.
 - `references/composicao-com-outras-skills.md` — precedência, handoff e matriz de conflitos com skills de domínio.
 - `references/orquestracao.md` — orquestração: subagents em paralelo, worktrees, independência e consolidação.
-- `evals/` — oito casos de teste (OAuth2, migração de pagamentos, retomada, composição, arrumação, gate falso, fechamento/CD e modo explicativo), incluindo um fixture com `AMARRACAO.md` já preenchido.
+- `evals/` — nove casos de teste (OAuth2, migração de pagamentos, retomada, composição, arrumação, gate falso, fechamento/CD, modo explicativo e bootstrap de repo vazio), incluindo um fixture com `AMARRACAO.md` já preenchido.
 
 ## Casos de teste
 
@@ -159,5 +159,6 @@ A skill localiza o `AMARRACAO.md`, confirma a sessão pendente e carrega só o c
 6. Gate remoto falso (CI roda, mas não bloqueia o merge).
 7. Fechamento de issue e CD por ambientes (nunca teste mutável em produção).
 8. Modo explicativo: dúvida do usuário pausa o tópico atual.
+9. Bootstrap de repo vazio: commit direto na `main` antes da protection, depois tudo via milestone `M0`.
 
 Os casos estão em `evals/evals.json`. A execução automatizada depende de um harness com Python e subagentes; os arquivos estão prontos para rodar quando esse ambiente estiver disponível.

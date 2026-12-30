@@ -200,6 +200,10 @@ O mapeamento cobre, com classificação **Obrigatório / Recomendado / Opcional 
 
 **Modo de ação:** mapear → propor → aplicar com confirmação item a item. A fase termina aprovada só quando os gaps Obrigatórios estão zerados ou o usuário aceita explicitamente prosseguir sem eles (decisão registrada no relatório).
 
+**Ordem com o objetivo.** A Fase 0 precisa do objetivo como entrada, e ele é fechado **provisoriamente** para classificar (versão de trabalho registrada no `ARRUMACAO.md`); o refinamento acontece no Fluxo A. Se a reabertura de um tópico muda o objetivo, a Fase 0 é reaberta **só para os itens afetados**, com veredito **"aprovada com reclassificação pendente"** até o tópico refechar — a matriz não volta a reprovada inteira.
+
+**Ciclo GitHub da própria Fase 0.** O registro do fechamento de gates num repo sem protection entra pelo **commit de bootstrap** (único push direto permitido, hash registrado no relatório). Depois que a protection existe, qualquer mudança da Fase 0 vira issue no milestone padrão **`M0: casa arrumada`** com PR `Closes #N`. Detalhes: `references/github-flow.md` (Traçabilidade e M0).
+
 Detalhamento operacional, comandos de detecção e matriz de gates: `references/arrumacao-casa.md`. Relatório: `assets/checklist-arrumacao.md`, gravado em `docs/sessoes/ARRUMACAO.md`.
 
 ## Ciclo GitHub — milestones, issues, PRs, CI e CD
@@ -216,7 +220,7 @@ O fatiamento (Fluxo A) e o ciclo de vida GitHub se encaixam assim:
 
 Regras do ciclo:
 
-1. **Milestone antes das issues.** Cada milestone exige critério de fechamento; milestone sem critério é reprovado.
+1. **Milestone antes das issues.** Cada milestone exige critério de fechamento; milestone sem critério é reprovado. A própria Fase 0 tem o milestone padrão **`M0: casa arrumada`** — ver Traçabilidade em `references/github-flow.md`.
 2. **Issue antes do PR.** O PR referencia a issue (`Closes #N`) e copia os critérios de aceitação como checkboxes; qualquer critério sem evidência no diff é reprovado na revisão.
 3. **CI como gate.** O merge só acontece com todos os checks verdes e o bloqueio real verificado por comando (required status checks). CI vermelho vence qualquer discordância do agente.
 4. **CD por ambientes.** Build uma vez, promover muitas: dev (automático no merge) → homologação (CI completo + smoke/E2E) → produção (manual ou aprovado; só health check, nunca teste mutável). Projetos de laboratório podem ter só desenvolvimento: homologação/produção N/A com justificativa.

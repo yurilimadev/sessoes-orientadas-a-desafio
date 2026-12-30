@@ -55,4 +55,12 @@ Célula: fechado | aberto | N/A (justificado).
 |---|---|---|---|
 | | | | |
 
-**Veredito da Fase 0:** aprovada | aprovada com gaps aceitos | reprovada
+## Vínculos do ciclo GitHub
+
+- Objetivo (versão de trabalho usada na classificação): <uma frase>
+- Commit de bootstrap (push direto, antes da protection): <hash> | N/A (repo já tinha protection)
+- Milestone da Fase 0: `M0: casa arrumada` #<N>
+- Issues/PRs da Fase 0 pós-protection: #<N> (PR #<M>) | nenhuma nesta passagem
+- Reclassificações pendentes (objetivo reaberto): <itens> | nenhuma
+
+**Veredito da Fase 0:** aprovada | aprovada com gaps aceitos | aprovada com reclassificação pendente | reprovada
